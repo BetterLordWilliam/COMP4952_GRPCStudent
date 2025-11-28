@@ -1,0 +1,12 @@
+D:\BCIT\CST\Sem4\COMP4952\Labs\GRPCStudentLab\GRPCStudentLab.ServiceDefaults\bin\Debug\net10.0\GRPCStudentLab.ServiceDefaults.deps.json
+D:\BCIT\CST\Sem4\COMP4952\Labs\GRPCStudentLab\GRPCStudentLab.ServiceDefaults\bin\Debug\net10.0\GRPCStudentLab.ServiceDefaults.dll
+D:\BCIT\CST\Sem4\COMP4952\Labs\GRPCStudentLab\GRPCStudentLab.ServiceDefaults\bin\Debug\net10.0\GRPCStudentLab.ServiceDefaults.pdb
+D:\BCIT\CST\Sem4\COMP4952\Labs\GRPCStudentLab\GRPCStudentLab.ServiceDefaults\obj\Debug\net10.0\GRPCStudentLab.ServiceDefaults.csproj.AssemblyReference.cache
+D:\BCIT\CST\Sem4\COMP4952\Labs\GRPCStudentLab\GRPCStudentLab.ServiceDefaults\obj\Debug\net10.0\GRPCStudentLab.ServiceDefaults.GeneratedMSBuildEditorConfig.editorconfig
+D:\BCIT\CST\Sem4\COMP4952\Labs\GRPCStudentLab\GRPCStudentLab.ServiceDefaults\obj\Debug\net10.0\GRPCStudentLab.ServiceDefaults.AssemblyInfoInputs.cache
+D:\BCIT\CST\Sem4\COMP4952\Labs\GRPCStudentLab\GRPCStudentLab.ServiceDefaults\obj\Debug\net10.0\GRPCStudentLab.ServiceDefaults.AssemblyInfo.cs
+D:\BCIT\CST\Sem4\COMP4952\Labs\GRPCStudentLab\GRPCStudentLab.ServiceDefaults\obj\Debug\net10.0\GRPCStudentLab.ServiceDefaults.csproj.CoreCompileInputs.cache
+D:\BCIT\CST\Sem4\COMP4952\Labs\GRPCStudentLab\GRPCStudentLab.ServiceDefaults\obj\Debug\net10.0\GRPCStudentLab.ServiceDefaults.dll
+D:\BCIT\CST\Sem4\COMP4952\Labs\GRPCStudentLab\GRPCStudentLab.ServiceDefaults\obj\Debug\net10.0\refint\GRPCStudentLab.ServiceDefaults.dll
+D:\BCIT\CST\Sem4\COMP4952\Labs\GRPCStudentLab\GRPCStudentLab.ServiceDefaults\obj\Debug\net10.0\GRPCStudentLab.ServiceDefaults.pdb
+D:\BCIT\CST\Sem4\COMP4952\Labs\GRPCStudentLab\GRPCStudentLab.ServiceDefaults\obj\Debug\net10.0\ref\GRPCStudentLab.ServiceDefaults.dll

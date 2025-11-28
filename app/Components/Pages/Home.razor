@@ -1,0 +1,204 @@
+﻿@page "/"
+@rendermode InteractiveServer
+
+@inject StudentRemote.StudentRemoteClient _grpcClient
+
+<PageTitle>Home</PageTitle>
+
+<p>@_message</p>
+
+<table>
+    <thead>
+        <title>Bozos</title>
+        <tr>
+            <th>ID</th>
+            <th>First Name</th>
+            <th>Last Name</th>
+            <th>School</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    @if (_students is not null) {
+        @foreach (var student in _students) {
+            <tr>
+                <td>@student.StudentId</td>
+                <td>@student.FirstName</td>
+                <td>@student.LastName</td>
+                <td>@student.School</td>
+                <td>
+                    <button class="btn btn-sm btn-info" @onclick="(() => EditStudent(student))">Edit</button>
+                    <button class="btn btn-sm btn-danger" @onclick="(() => DeleteStudent(student.StudentId))">Delete</button>
+                </td>
+            </tr>
+        }
+    }
+</table>
+
+<div class="card p-3">
+    <EditForm Model="_newStudentModel" OnValidSubmit="InsertStudent">
+        <DataAnnotationsValidator />
+        <div class="mb-3">
+            <label for="new-first" class="form-label">First Name</label>
+            <InputText id="new-first" class="form-control" @bind-Value="_newStudentModel.FirstName" />
+        </div>
+        <div class="mb-3">
+            <label for="new-last" class="form-label">Last Name</label>
+            <InputText id="new-last" class="form-control" @bind-Value="_newStudentModel.LastName" />
+        </div>
+        <div class="mb-3">
+            <label for="new-school" class="form-label">School</label>
+            <InputText id="new-school" class="form-control" @bind-Value="_newStudentModel.School" />
+        </div>
+        <button type="submit" class="btn btn-primary">Insert Student</button>
+    </EditForm>
+</div>
+
+<div class="card p-3">
+    @if (_updateStudentModel.StudentId != 0)
+    {
+        <EditForm Model="_updateStudentModel" OnValidSubmit="UpdateStudent">
+            <DataAnnotationsValidator />
+            <div class="mb-3">
+                <label for="update-first" class="form-label">First Name</label>
+                <InputText id="update-first" class="form-control" @bind-Value="_updateStudentModel.FirstName" />
+            </div>
+            <div class="mb-3">
+                <label for="update-last" class="form-label">Last Name</label>
+                <InputText id="update-last" class="form-control" @bind-Value="_updateStudentModel.LastName" />
+            </div>
+            <div class="mb-3">
+                <label for="update-school" class="form-label">School</label>
+                <InputText id="update-school" class="form-control" @bind-Value="_updateStudentModel.School" />
+            </div>
+            <button type="submit" class="btn btn-success">Save Changes</button>
+        </EditForm>
+    }
+    else
+    {
+        <p>Select a student from the table above to update their information.</p>
+    }
+</div>
+
+@code {
+
+    private List<StudentModel> _students = [];
+    private StudentModel _newStudentModel = new();
+    private StudentModel _updateStudentModel = new();
+    private string _message = string.Empty;
+
+    /// <summary>
+    /// Initial startup method to fetch all students.
+    /// </summary>
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadStudents();
+    }
+
+    /// <summary>
+    /// Helper to reload the student list and update the UI.
+    /// </summary>
+    private async Task LoadStudents()
+    {
+        try
+        {
+            var studentList = await _grpcClient.RetrieveAllStudentsAsync(new Empty());
+            _students = studentList.Items.ToList();
+            _message = "Student list loaded successfully.";
+        }
+        catch (Exception ex)
+        {
+            _message = $"Error loading students: {ex.Message}";
+        }
+    }
+
+    /// <summary>
+    /// Inserts a new student into the database.
+    /// </summary>
+    private async Task InsertStudent()
+    {
+        try
+        {
+            var reply = await _grpcClient.InsertStudentAsync(_newStudentModel);
+            _message = reply.Result;
+
+            if (reply.IsOk)
+            {
+                // Clear form and reload data on success
+                _newStudentModel = new StudentModel();
+                await LoadStudents();
+            }
+        }
+        catch (Exception ex)
+        {
+            _message = $"Error inserting student: {ex.Message}";
+        }
+    }
+
+    /// <summary>
+    /// Sets the update model with data from the selected student.
+    /// </summary>
+    private void EditStudent(StudentModel student)
+    {
+        // Clone the student data to the update model to prevent live changes in the table
+        _updateStudentModel = new StudentModel
+        {
+            StudentId = student.StudentId,
+            FirstName = student.FirstName,
+            LastName = student.LastName,
+            School = student.School
+        };
+        _message = $"Ready to edit student ID: {student.StudentId}";
+    }
+
+    /// <summary>
+    /// Updates an existing student in the database.
+    /// </summary>
+    private async Task UpdateStudent()
+    {
+        try
+        {
+            var reply = await _grpcClient.UpdateStudentAsync(_updateStudentModel);
+            _message = reply.Result;
+
+            if (reply.IsOk)
+            {
+                _updateStudentModel = new StudentModel();
+                await LoadStudents();
+            }
+        }
+        catch (Exception ex)
+        {
+            _message = $"Error updating student: {ex.Message}";
+        }
+    }
+
+    /// <summary>
+    /// Deletes a student from the database.
+    /// </summary>
+    private async Task DeleteStudent(int studentId)
+    {
+        if (!await JSRuntime.InvokeAsync<bool>("confirm", $"Are you sure you want to delete student ID {studentId}?"))
+        {
+            return;
+        }
+
+        try
+        {
+            var lookup = new StudentLookupModel { StudentId = studentId };
+            var reply = await _grpcClient.DeleteStudentAsync(lookup);
+            _message = reply.Result;
+
+            if (reply.IsOk)
+            {
+                await LoadStudents();
+            }
+        }
+        catch (Exception ex)
+        {
+            _message = $"Error deleting student: {ex.Message}";
+        }
+    }
+
+    [Inject]
+    protected IJSRuntime JSRuntime { get; set; }
+}
